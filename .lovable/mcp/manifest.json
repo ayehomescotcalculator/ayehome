@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "sdk_version": "0.20.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "ayehome-mcp",
+      "version": "0.1.0",
+      "title": "AyeHome — Scottish Home Affordability"
+    },
+    "tools": [
+      {
+        "name": "scottish_affordability",
+        "title": "Scottish home affordability",
+        "description": "Run the AyeHome Scottish affordability engine. Returns the realistic Home Report ceiling you can buy at, taking income, comfort spending, savings, LBTT, overbids and buying costs into account. Scottish market: mortgages are capped at the Home Report value; overbids are paid 100% in cash.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "applicants": {
+              "type": "number",
+              "enum": [
+                1,
+                2
+              ],
+              "description": "Number of applicants (1 or 2)."
+            },
+            "income1": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Applicant 1 gross annual income (GBP)."
+            },
+            "income2": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "Applicant 2 gross annual income (GBP). Use 0 for solo."
+            },
+            "savings": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Total cash savings available (GBP)."
+            },
+            "monthlyCommitments": {
+              "type": "number",
+              "minimum": 0,
+              "default": 0,
+              "description": "Monthly credit commitments (loans, cards, car finance)."
+            },
+            "buyerType": {
+              "type": "string",
+              "enum": [
+                "ftb",
+                "mover",
+                "additional"
+              ],
+              "description": "ftb = first-time buyer, mover = home mover, additional = buying additional/BTL property."
+            },
+            "comfortPct": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 0.4,
+              "default": 0.25,
+              "description": "Share of take-home used for housing (decimal, e.g. 0.25 = 25%)."
+            },
+            "overbidPct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.3,
+              "default": 0.05,
+              "description": "Overbid over Home Report as decimal (e.g. 0.05 = 5%)."
+            },
+            "depositPct": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1,
+              "default": 0.1,
+              "description": "Deposit as decimal of Home Report."
+            },
+            "interestRate": {
+              "type": "number",
+              "minimum": 0,
+              "default": 4.5,
+              "description": "Mortgage annual rate (%)."
+            },
+            "mortgageTermYears": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "default": 30,
+              "description": "Mortgage term in years."
+            },
+            "estimatedSalePrice": {
+              "type": "number",
+              "minimum": 0,
+              "description": "For movers: expected sale price of current home."
+            },
+            "mortgageRemaining": {
+              "type": "number",
+              "minimum": 0,
+              "description": "For movers: outstanding mortgage balance."
+            }
+          },
+          "required": [
+            "applicants",
+            "income1",
+            "savings",
+            "buyerType"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "calculate_lbtt",
+        "title": "Calculate Scottish LBTT",
+        "description": "Calculate Land and Buildings Transaction Tax (LBTT) for a Scottish property purchase, with optional First-Time Buyer relief.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "price": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Purchase price of the property in GBP."
+            },
+            "firstTimeBuyer": {
+              "type": "boolean",
+              "default": false,
+              "description": "Whether First-Time Buyer relief applies (£175k nil-rate threshold)."
+            }
+          },
+          "required": [
+            "price"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "mortgage_payment",
+        "title": "Mortgage monthly payment",
+        "description": "Calculate the monthly repayment for a capital-and-interest mortgage given principal, annual rate (%) and term in years.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "principal": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "description": "Loan amount in GBP."
+            },
+            "annualRate": {
+              "type": "number",
+              "minimum": 0,
+              "description": "Annual interest rate as a percentage, e.g. 4.5"
+            },
+            "termYears": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "description": "Mortgage term in years, e.g. 30"
+            }
+          },
+          "required": [
+            "principal",
+            "annualRate",
+            "termYears"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

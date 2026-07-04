@@ -1,0 +1,27 @@
+{
+  "name": "AyeHome – Scottish Mortgage Calculator",
+  "short_name": "AyeHome",
+  "description": "Calculate your real Scottish property budget — including LBTT, deposit, and overbid cash. Free affordability tool for buyers in Scotland.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F0E8",
+  "theme_color": "#E67524",
+  "lang": "en-GB",
+  "categories": ["finance", "utilities", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

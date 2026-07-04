@@ -1,0 +1,31 @@
+# AyeHome
+
+> Free, independent Scottish mortgage affordability calculator. Works out a real property budget including LBTT, deposit, and overbid cash for buyers in Scotland.
+
+## Pages
+
+- [Home](/): Overview of AyeHome and what it does.
+- [Calculator](/calculator): Scottish mortgage affordability calculator with LBTT and overbid cash.
+- [LBTT Calculator](/lbtt-calculator): Standalone LBTT calculator with FTB relief and ADS.
+- [Stamp Duty Calculator Scotland](/stamp-duty-calculator-scotland): Scottish stamp duty (LBTT) calculator.
+- [Guides](/guides): Buyer guides for the Scottish property market.
+- [About](/about): About AyeHome.
+- [Contact](/contact): Get in touch.
+
+## Guides
+
+- [LBTT explained](/guides/lbtt-explained): How Land and Buildings Transaction Tax works in Scotland.
+- [First-time buyer Scotland](/guides/first-time-buyer-scotland): First-time buyer guide for Scotland.
+- [Home movers Scotland](/guides/home-movers-scotland): Moving home in Scotland, including ADS.
+- [Joint mortgage Scotland](/guides/joint-mortgage-scotland): How joint applications are assessed.
+- [Overbidding in Scotland](/guides/overbidding-scotland): Closing dates and overbid cash.
+- [Home Report explained](/guides/home-report-explained): What the Home Report is and how it affects your mortgage.
+- [Affordability mistakes](/guides/mortgage-affordability-mistakes): Common Scottish mortgage mistakes to avoid.
+- [Broker vs direct](/guides/mortgage-broker-vs-direct): Whether to use a mortgage broker or apply direct.
+- [Deposit strategies](/guides/deposit-strategies-scotland): How to build a deposit for Scotland.
+- [Best time to buy](/guides/best-time-to-buy-scotland): Seasonality of the Scottish property market.
+
+## Optional
+
+- [Privacy](/privacy): Privacy policy.
+- [Terms](/terms): Terms of use.
